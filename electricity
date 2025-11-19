@@ -1,0 +1,86 @@
+# Electricity Board Connection Management System
+
+customers = {}
+
+def add_customer():
+    cid = input("Enter Customer ID: ")
+    name = input("Enter Customer Name: ")
+    address = input("Enter Customer Address: ")
+    meter = int(input("Enter Initial Meter Reading: "))
+
+    customers[cid] = {
+        "name": name,
+        "address": address,
+        "meter": meter
+    }
+
+    print("\nCustomer Added Successfully!\n")
+
+
+def update_meter():
+    cid = input("Enter Customer ID: ")
+
+    if cid in customers:
+        new_reading = int(input("Enter New Meter Reading: "))
+        old = customers[cid]["meter"]
+        customers[cid]["meter"] = new_reading
+
+        print(f"\nMeter Updated! Consumption = {new_reading - old} Units\n")
+    else:
+        print("\nCustomer Not Found!\n")
+
+
+def calculate_bill():
+    cid = input("Enter Customer ID: ")
+
+    if cid in customers:
+        units = customers[cid]["meter"]
+        
+        # Simple tariff
+        if units <= 100:
+            amount = units * 2
+        elif units <= 300:
+            amount = (100 * 2) + (units - 100) * 5
+        else:
+            amount = (100 * 2) + (200 * 5) + (units - 300) * 8
+
+        print("\n----- BILL DETAILS -----")
+        print(f"Customer Name: {customers[cid]['name']}")
+        print(f"Address: {customers[cid]['address']}")
+        print(f"Units Consumed: {units}")
+        print(f"Total Amount: ₹{amount}\n")
+
+    else:
+        print("\nCustomer Not Found!\n")
+
+
+def display_customers():
+    print("\n---- CUSTOMER LIST ----")
+    for cid, data in customers.items():
+        print(f"ID: {cid} | Name: {data['name']} | Meter: {data['meter']} units")
+    print()
+
+
+while True:
+    print("===== Electricity Board Connection System =====")
+    print("1. Add New Customer")
+    print("2. Update Meter Reading")
+    print("3. Calculate Bill")
+    print("4. Display All Customers")
+    print("5. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        add_customer()
+    elif choice == "2":
+        update_meter()
+    elif choice == "3":
+        calculate_bill()
+    elif choice == "4":
+        display_customers()
+    elif choice == "5":
+        print("Exiting Program...")
+        break
+    else:
+        print("Invalid Choice! Try Again.\n")
